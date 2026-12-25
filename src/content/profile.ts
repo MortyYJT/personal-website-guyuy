@@ -32,7 +32,7 @@ export const stack = [
   },
   {
     label: { zh: "服务端与数据", en: "Backend & data" },
-    items: ["Python", "FastAPI", "Pydantic", "SQLAlchemy", "PostgreSQL", "SQLite", "Node.js", "Zod"],
+    items: ["Java 21", "Spring Boot", "Redis", "RocketMQ", "Python", "FastAPI", "Pydantic", "SQLAlchemy", "PostgreSQL", "SQLite", "Node.js", "Zod"],
   },
   {
     label: { zh: "移动与游戏", en: "Mobile & games" },
