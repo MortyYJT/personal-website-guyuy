@@ -19,7 +19,7 @@ export function ProjectCard() {
           {project.title[locale]} <span aria-hidden="true">↗</span>
         </a>
       </h2>
-      <p className="project-card-summary">{project.summary[locale]}</p>
+      <p className="project-card-summary">{(project.teaser ?? project.summary)[locale]}</p>
       <Link className="text-link" href="/projects">
         {text.explore} <span aria-hidden="true">→</span>
       </Link>

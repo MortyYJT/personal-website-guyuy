@@ -2,20 +2,43 @@ import type { Project } from "./types";
 
 export const projects: readonly Project[] = [
   {
+    id: "melbourne-marketplace",
+    title: { zh: "墨尔本集市", en: "Melbourne Marketplace" },
+    teaser: {
+      zh: "给墨尔本同学做的二手集市。按邮编找附近的闲置，谈好价再约线下交接。",
+      en: "Find second-hand items near campus, make an offer and arrange a local pickup.",
+    },
+    summary: {
+      zh: "给墨尔本同学做的二手集市。按区名或邮编找附近的闲置，能还价，也能筛出免费自取的物品。卖家接受报价后，系统先留住这件商品，等买家确认预约才交换联系方式。要是两台设备同时接了不同的报价，数据库也只允许一笔预约生效。",
+      en: "A second-hand market for students in Melbourne. Search by suburb or postcode, make an offer or filter for free pickups. Once the seller accepts, the item goes on hold. The two sides get each other’s contact details when the buyer confirms. Even if the seller accepts two offers on different devices, PostgreSQL allows only one active reservation per item.",
+    },
+    technologies: ["Java 21", "Spring Boot", "PostgreSQL", "Redis", "RocketMQ"],
+    liveUrl: "https://market.mortyyjt.site/",
+    repositoryUrl: "https://github.com/MortyYJT/melbourne-marketplace",
+    status: "in-progress",
+    year: "2026",
+    evidence: [
+      "https://github.com/MortyYJT/melbourne-marketplace/blob/main/marketplace-app/src/main/resources/db/migration/V3__offers_and_trades.sql",
+      "https://github.com/MortyYJT/melbourne-marketplace/blob/main/marketplace-app/src/main/java/com/melbournemarketplace/app/ReservationConfirmation.java",
+      "https://github.com/MortyYJT/melbourne-marketplace/blob/main/marketplace-app/src/main/java/com/melbournemarketplace/app/ReservationExpiry.java",
+    ],
+  },
+  {
     id: "leapashore",
     title: { zh: "鱼跃彼岸", en: "LeapAshore" },
     summary: {
-      zh: "硕士留学申请规划 agent，覆盖 QS 2027 前 300 的大学。把申请拆成一张六阶段路线图，按背景逐条对照官方要求，把项目分成冲刺 / 匹配 / 保底；LangGraph 顾问回答前先过证据门槛，找不到官方出处就直说，改动选校组合前会等你点确认。已部署上线；大部分院校的录取要求还在采集，已有的也标为待核验。",
-      en: "A master's application-planning agent covering the QS 2027 top 300 universities. It breaks an application into a six-phase roadmap and tiers programs as reach / match / safe by checking a background against each published requirement, one rule at a time. The LangGraph advisor passes an evidence gate before answering, says so when it cannot find an official source, and waits for a confirm click before changing the school list. Deployed; most admission requirements are still being collected, and the ones present are marked as pending verification.",
+      zh: "把硕士申请画成了一张地铁图。每个申请项目是一条线，要交的材料是沿途的站，几所学校都要的材料就是换乘站。点开要求能看到学校官网原文。你可以在 287 所大学里选项目、跟踪截止日期，也可以让 AI 顾问帮忙改申请记录，确认后才会保存。",
+      en: "I drew a metro map for master’s applications. Each program is a line, each required document a stop, and a document shared across programs an interchange. Follow a requirement back to the university’s own words, browse programs at 287 universities and track deadlines. The AI advisor shows you proposed edits to your applications and waits for approval before saving them.",
     },
-    technologies: ["Next.js", "TypeScript", "FastAPI", "LangGraph", "PostgreSQL", "Docker Compose"],
+    technologies: ["Next.js", "FastAPI", "LangGraph", "PostgreSQL", "pgvector"],
+    liveUrl: "https://leapashore.mortyyjt.site/",
     repositoryUrl: "https://github.com/MortyYJT/LeapAshore",
     status: "in-progress",
     year: "2026",
     evidence: [
-      "https://github.com/MortyYJT/LeapAshore/blob/main/api/app/agent/graph.py",
+      "https://github.com/MortyYJT/LeapAshore/blob/main/web/components/materials/MaterialsMap.tsx",
       "https://github.com/MortyYJT/LeapAshore/blob/main/api/app/agent/evidence.py",
-      "https://github.com/MortyYJT/LeapAshore/blob/main/api/app/routers/roadmap.py",
+      "https://github.com/MortyYJT/LeapAshore/blob/main/api/app/agent/application_tools.py",
     ],
   },
   {
@@ -34,6 +57,19 @@ export const projects: readonly Project[] = [
       "https://github.com/MortyYJT/studyorbit/blob/main/shared/course-calculations.ts",
       "https://github.com/MortyYJT/studyorbit/blob/main/web/src/Agent.tsx",
     ],
+  },
+  {
+    id: "edstem-grades",
+    title: { zh: "edstem-cli · 开源贡献", en: "edstem-cli · Open source" },
+    summary: {
+      zh: "想在终端里查 Ed 作业成绩，就给 edstem-cli 加了个 edstem grades 命令。可以按课程列出自己的成绩，也能按作业名筛选，输出 JSON 给脚本用。只查询作业类课时，沿用原来的登录和重试逻辑。这个改动已经合并到上游。",
+      en: "I wanted to check my Ed marks from the terminal, so I added edstem grades to edstem-cli. It lists my grades for a course, filters by assignment name and can return JSON for scripts. It only requests grades for assignments and reuses the existing sign-in and retry logic. The maintainers merged the change in PR #18.",
+    },
+    technologies: ["TypeScript", "CLI"],
+    repositoryUrl: "https://github.com/bunizao/edstem-cli",
+    status: "implemented",
+    year: "2026",
+    evidence: ["https://github.com/bunizao/edstem-cli/pull/18"],
   },
   {
     id: "personal-website",

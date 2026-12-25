@@ -6,6 +6,8 @@ export type Project = {
   id: string;
   title: LocalizedText;
   summary: LocalizedText;
+  teaser?: LocalizedText;
+  liveUrl?: string;
   technologies: readonly string[];
   repositoryUrl: string;
   status: "in-progress" | "implemented";

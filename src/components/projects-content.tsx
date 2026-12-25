@@ -40,6 +40,11 @@ export function ProjectsContent() {
               <a className="chip-button" href={project.repositoryUrl} target="_blank" rel="noopener noreferrer">
                 {text.repository} <span aria-hidden="true">↗</span>
               </a>
+              {project.liveUrl && (
+                <a className="chip-link" href={project.liveUrl} target="_blank" rel="noopener noreferrer">
+                  {text.liveSite} <span aria-hidden="true">↗</span>
+                </a>
+              )}
               {project.evidence.map((url, index) => (
                 <a className="chip-link" href={url} target="_blank" rel="noopener noreferrer" key={url}>
                   {text.evidence} {index + 1}

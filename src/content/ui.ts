@@ -59,6 +59,7 @@ export const ui = {
     picturesTitle: "画廊",
     friendsIntro: "我在 GitHub 上关注的人和他们的小站。",
     friendsJoin: "想交换友链？来 GitHub 提个 issue 吧",
+    liveSite: "访问网站",
     repository: "仓库",
   },
   en: {
@@ -124,6 +125,7 @@ export const ui = {
     picturesTitle: "Gallery",
     friendsIntro: "People I follow on GitHub and their corners of the web.",
     friendsJoin: "Want to swap links? Open an issue on GitHub",
+    liveSite: "Live site",
     repository: "Repository",
   },
 };
